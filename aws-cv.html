@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beytullah Ayvat — CV (AWS EC2 Static Site)</title>
+  <meta name="description" content="Personal CV of Beytullah Ayvat — Management Information Systems student at Boğaziçi University." />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --border: #e2ddd2;
+      --text: #161b26;
+      --muted: #535d70;
+      --accent: #183a6d;
+      --accent-soft: rgba(24, 58, 109, 0.1);
+      --warm: #b5653d;
+      --shadow: 0 10px 28px rgba(22, 27, 38, 0.06);
+      --radius: 16px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f141e;
+      --surface: #171e2c;
+      --surface-alt: #1f293b;
+      --border: #2a364c;
+      --text: #f2f4f8;
+      --muted: #a3afc2;
+      --accent: #7aa7ff;
+      --accent-soft: rgba(122, 167, 255, 0.14);
+      --warm: #e69c73;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22a06b;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .btn-primary {
+      color: #0f141e;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .btn-primary:hover {
+      color: #0f141e;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 32px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.1rem, 4.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--warm);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .summary {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 72ch;
+      margin-bottom: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+
+    .pill a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pill a:hover { text-decoration: underline; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .kicker {
+      color: var(--warm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .edu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .edu-top h3 { font-size: 1.08rem; }
+    .role { color: var(--accent); font-weight: 600; font-size: 0.94rem; }
+
+    .date {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    ul.list {
+      padding-left: 18px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.94rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sublabel {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    .tag-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lang-box {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lang-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .lang-row span { color: var(--muted); font-size: 0.82rem; }
+
+    .bar {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .filter-chip.active {
+      color: #0f141e;
+    }
+
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .box[hidden] { display: none; }
+
+    .box h3 { font-size: 1rem; line-height: 1.35; }
+    .box p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .box a { color: var(--accent); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+    .box a:hover { text-decoration: underline; }
+
+    .interest-icon { font-size: 1.4rem; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 22px 20px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar no-print">
+      <span class="badge"><span class="dot"></span> <span data-i18n="badge">MIS 251 · AWS EC2 &amp; Apache2</span></span>
+      <div class="actions">
+        <button id="langBtn" type="button">TR</button>
+        <button id="themeBtn" type="button" data-i18n="themeBtn">Dark Mode</button>
+        <button id="printBtn" class="btn-primary" type="button" data-i18n="printBtn">Print / PDF</button>
+      </div>
+    </div>
+
+    <header class="card">
+      <h1>Beytullah Ayvat</h1>
+      <p class="subtitle" data-i18n="subtitle">Management Information Systems (MIS) Student · Boğaziçi University</p>
+      <p class="summary" data-i18n="summary">
+        Undergraduate Management Information Systems student at Boğaziçi University (2024 entry). Combining Python programming, cloud fundamentals, and analytical problem solving with a strong passion for literature, music, and visual arts.
+      </p>
+      <div class="meta-row">
+        <span class="pill" data-i18n="loc">Istanbul, Turkey</span>
+        <span class="pill" data-i18n="langSummary">English B2+ · Turkish Native</span>
+        <span class="pill"><a href="https://github.com/ayvat1789" target="_blank" rel="noopener">GitHub</a></span>
+        <span class="pill"><a href="https://beytullah-ayvat-cv.onrender.com" target="_blank" rel="noopener" data-i18n="liveAiLink">Live AI CV Assistant</a></span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">01</span>
+          <h2 data-i18n="secEdu">Education</h2>
+        </div>
+      </div>
+      <div class="edu-top">
+        <div>
+          <h3 data-i18n="uni">Boğaziçi University</h3>
+          <p class="role" data-i18n="degree">B.S. in Management Information Systems (YBS)</p>
+        </div>
+        <span class="date" data-i18n="eduDate">2024 – Present</span>
+      </div>
+      <ul class="list">
+        <li data-i18n="edu1">Interdisciplinary curriculum bridging software development, information technology infrastructures, data analytics, and management strategy.</li>
+        <li data-i18n="edu2">Hands-on coursework in Python programming, Linux server administration, AWS EC2 deployment, and web technologies.</li>
+        <li data-i18n="edu3">English-medium academic environment focused on structured research, writing, and team collaboration.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">02</span>
+          <h2 data-i18n="secSkills">Skills &amp; Languages</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <p class="sublabel" data-i18n="techLabel">Technical Skills</p>
+          <div class="tags">
+            <span class="tag tag-accent">Python</span>
+            <span class="tag">AWS EC2 &amp; Apache2</span>
+            <span class="tag">Ubuntu Linux</span>
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+        <div>
+          <p class="sublabel" data-i18n="coreLabel">Core Competencies</p>
+          <div class="tags">
+            <span class="tag" data-i18n="c1">Analytical Thinking</span>
+            <span class="tag" data-i18n="c2">Problem Solving</span>
+            <span class="tag" data-i18n="c3">IT Infrastructure</span>
+            <span class="tag" data-i18n="c4">Research &amp; Writing</span>
+            <span class="tag" data-i18n="c5">Visual &amp; Design Sense</span>
+          </div>
+        </div>
+      </div>
+      <div class="lang-box">
+        <p class="sublabel" data-i18n="langLabel">Languages</p>
+        <div class="grid-2">
+          <div class="lang-item">
+            <div class="lang-row"><strong data-i18n="trName">Turkish</strong><span data-i18n="trLvl">Native</span></div>
+            <div class="bar"><div class="bar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-row"><strong data-i18n="enName">English</strong><span data-i18n="enLvl">B2+ (Upper-Intermediate)</span></div>
+            <div class="bar"><div class="bar-fill" style="width:82%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">03</span>
+          <h2 data-i18n="secProj">Projects</h2>
+        </div>
+        <div class="filter-bar no-print" id="filterBar">
+          <button type="button" class="filter-chip active" data-filter="all" data-i18n="fAll">All</button>
+          <button type="button" class="filter-chip" data-filter="cloud" data-i18n="fCloud">Cloud / Web</button>
+          <button type="button" class="filter-chip" data-filter="python">Python</button>
+        </div>
+      </div>
+      <div class="grid-2" id="projectGrid">
+        <article class="box" data-tags="cloud">
+          <div class="edu-top">
+            <h3 data-i18n="p1Title">Static CV on AWS EC2 &amp; Apache2</h3>
+            <span class="date">2026</span>
+          </div>
+          <p data-i18n="p1Desc">Provisioned an Ubuntu Linux EC2 virtual machine in AWS, configured Security Group firewall rules (SSH/HTTP/HTTPS), installed Apache2, and deployed this self-contained static CV page.</p>
+          <div class="tags">
+            <span class="tag tag-accent">AWS EC2</span>
+            <span class="tag">Ubuntu</span>
+            <span class="tag">Apache2</span>
+          </div>
+        </article>
+
+        <article class="box" data-tags="cloud">
+          <div class="edu-top">
+            <h3 data-i18n="p2Title">AI-Powered Interactive CV &amp; Chatbot</h3>
+            <span class="date">2026</span>
+          </div>
+          <p data-i18n="p2Desc">Built and deployed a bilingual AI resume assistant web application using Node.js, Express, LLM APIs, GitHub CLI, and Render PaaS.</p>
+          <a href="https://beytullah-ayvat-cv.onrender.com" target="_blank" rel="noopener">beytullah-ayvat-cv.onrender.com ↗</a>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">LLM API</span>
+            <span class="tag">Render</span>
+          </div>
+        </article>
+
+        <article class="box" data-tags="python">
+          <div class="edu-top">
+            <h3 data-i18n="p3Title">Python Algorithms &amp; Data Exercises</h3>
+            <span class="date">2024 – 2026</span>
+          </div>
+          <p data-i18n="p3Desc">Modular Python scripts for algorithmic problem solving, structured text/data processing, and Management Information Systems coursework.</p>
+          <div class="tags">
+            <span class="tag tag-accent">Python</span>
+            <span class="tag" data-i18n="tAlgo">Algorithms</span>
+            <span class="tag" data-i18n="tData">Data Processing</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title-group">
+          <span class="kicker">04</span>
+          <h2 data-i18n="secInt">Interests &amp; Culture</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        <article class="box">
+          <div class="interest-icon">📖</div>
+          <h3 data-i18n="i1Title">Literature</h3>
+          <p data-i18n="i1Desc">Classic and contemporary novels, essays, and storytelling—sharpening critical reading and clear expression.</p>
+        </article>
+        <article class="box">
+          <div class="interest-icon">🎵</div>
+          <h3 data-i18n="i2Title">Music</h3>
+          <p data-i18n="i2Desc">Exploring diverse genres, musical structure, and composition aesthetics as a source of focus and creativity.</p>
+        </article>
+        <article class="box">
+          <div class="interest-icon">🎨</div>
+          <h3 data-i18n="i3Title">Visual Arts</h3>
+          <p data-i18n="i3Desc">Painting, cinema, photography, and contemporary visual design—bringing aesthetic sensibility to digital work.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Beytullah Ayvat · <span data-i18n="footer">Hosted on Amazon EC2 (Ubuntu + Apache2)</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const i18n = {
+        en: {
+          badge: 'MIS 251 · AWS EC2 & Apache2',
+          themeBtn: 'Dark Mode',
+          themeLight: 'Light Mode',
+          printBtn: 'Print / PDF',
+          subtitle: 'Management Information Systems (MIS) Student · Boğaziçi University',
+          summary: 'Undergraduate Management Information Systems student at Boğaziçi University (2024 entry). Combining Python programming, cloud fundamentals, and analytical problem solving with a strong passion for literature, music, and visual arts.',
+          loc: 'Istanbul, Turkey',
+          langSummary: 'English B2+ · Turkish Native',
+          liveAiLink: 'Live AI CV Assistant',
+          secEdu: 'Education',
+          uni: 'Boğaziçi University',
+          degree: 'B.S. in Management Information Systems (YBS)',
+          eduDate: '2024 – Present',
+          edu1: 'Interdisciplinary curriculum bridging software development, information technology infrastructures, data analytics, and management strategy.',
+          edu2: 'Hands-on coursework in Python programming, Linux server administration, AWS EC2 deployment, and web technologies.',
+          edu3: 'English-medium academic environment focused on structured research, writing, and team collaboration.',
+          secSkills: 'Skills & Languages',
+          techLabel: 'Technical Skills',
+          coreLabel: 'Core Competencies',
+          c1: 'Analytical Thinking',
+          c2: 'Problem Solving',
+          c3: 'IT Infrastructure',
+          c4: 'Research & Writing',
+          c5: 'Visual & Design Sense',
+          langLabel: 'Languages',
+          trName: 'Turkish',
+          trLvl: 'Native',
+          enName: 'English',
+          enLvl: 'B2+ (Upper-Intermediate)',
+          secProj: 'Projects',
+          fAll: 'All',
+          fCloud: 'Cloud / Web',
+          p1Title: 'Static CV on AWS EC2 & Apache2',
+          p1Desc: 'Provisioned an Ubuntu Linux EC2 virtual machine in AWS, configured Security Group firewall rules (SSH/HTTP/HTTPS), installed Apache2, and deployed this self-contained static CV page.',
+          p2Title: 'AI-Powered Interactive CV & Chatbot',
+          p2Desc: 'Built and deployed a bilingual AI resume assistant web application using Node.js, Express, LLM APIs, GitHub CLI, and Render PaaS.',
+          p3Title: 'Python Algorithms & Data Exercises',
+          p3Desc: 'Modular Python scripts for algorithmic problem solving, structured text/data processing, and Management Information Systems coursework.',
+          tAlgo: 'Algorithms',
+          tData: 'Data Processing',
+          secInt: 'Interests & Culture',
+          i1Title: 'Literature',
+          i1Desc: 'Classic and contemporary novels, essays, and storytelling—sharpening critical reading and clear expression.',
+          i2Title: 'Music',
+          i2Desc: 'Exploring diverse genres, musical structure, and composition aesthetics as a source of focus and creativity.',
+          i3Title: 'Visual Arts',
+          i3Desc: 'Painting, cinema, photography, and contemporary visual design—bringing aesthetic sensibility to digital work.',
+          footer: 'Hosted on Amazon EC2 (Ubuntu + Apache2)'
+        },
+        tr: {
+          badge: 'MIS 251 · AWS EC2 ve Apache2',
+          themeBtn: 'Koyu Tema',
+          themeLight: 'Açık Tema',
+          printBtn: 'Yazdır / PDF',
+          subtitle: 'Yönetim Bilişim Sistemleri (YBS) Öğrencisi · Boğaziçi Üniversitesi',
+          summary: 'Boğaziçi Üniversitesi Yönetim Bilişim Sistemleri bölümü 2024 girişli lisans öğrencisiyim. Python programlama, bulut bilişim temelleri ve analitik problem çözme becerilerimi edebiyat, müzik ve görsel sanatlara olan tutkumla birleştiriyorum.',
+          loc: 'İstanbul, Türkiye',
+          langSummary: 'İngilizce B2+ · Türkçe Anadil',
+          liveAiLink: 'Canlı AI CV Asistanı',
+          secEdu: 'Eğitim',
+          uni: 'Boğaziçi Üniversitesi',
+          degree: 'Yönetim Bilişim Sistemleri (YBS) Lisans Programı',
+          eduDate: '2024 – Devam Ediyor',
+          edu1: 'Yazılım geliştirme, bilişim teknolojisi altyapıları, veri analitiği ve yönetim stratejisini birleştiren disiplinlerarası eğitim.',
+          edu2: 'Python programlama, Linux sunucu yönetimi, AWS EC2 kurulumu ve web teknolojileri üzerine uygulamalı çalışmalar.',
+          edu3: 'İngilizce eğitim ortamında yapılandırılmış araştırma, yazım ve ekip çalışması deneyimi.',
+          secSkills: 'Yetenekler ve Diller',
+          techLabel: 'Teknik Yetenekler',
+          coreLabel: 'Temel Yetkinlikler',
+          c1: 'Analitik Düşünme',
+          c2: 'Problem Çözme',
+          c3: 'BT Altyapısı',
+          c4: 'Araştırma & Yazım',
+          c5: 'Görsel & Tasarım Duyusu',
+          langLabel: 'Yabancı Diller',
+          trName: 'Türkçe',
+          trLvl: 'Anadil',
+          enName: 'İngilizce',
+          enLvl: 'B2+ (İleri Orta Düzey)',
+          secProj: 'Projeler',
+          fAll: 'Tümü',
+          fCloud: 'Bulut / Web',
+          p1Title: 'AWS EC2 & Apache2 Statik CV Sitesi',
+          p1Desc: 'AWS üzerinde Ubuntu Linux EC2 sanal sunucusu kuruldu, Security Group (SSH/HTTP/HTTPS) kuralları yapılandırıldı, Apache2 kurulup bu tek dosyalık statik CV yayına alındı.',
+          p2Title: 'Yapay Zekâ Destekli Etkileşimli CV',
+          p2Desc: 'Node.js, Express, LLM API, GitHub CLI ve Render kullanılarak çift dilli AI CV asistanı geliştirildi ve canlıya alındı.',
+          p3Title: 'Python Algoritma ve Veri Çalışmaları',
+          p3Desc: 'Algoritmik problem çözme, metin/veri işleme ve YBS ders çalışmaları kapsamında geliştirilen modüler Python betikleri.',
+          tAlgo: 'Algoritmalar',
+          tData: 'Veri İşleme',
+          secInt: 'İlgi Alanları ve Kültür',
+          i1Title: 'Edebiyat',
+          i1Desc: 'Klasik ve çağdaş romanlar, denemeler ve anlatı sanatı — eleştirel okuma ve güçlü ifade becerisinin kaynağı.',
+          i2Title: 'Müzik',
+          i2Desc: 'Farklı müzik türlerini, ritim ve besteleme estetiğini keşfetmek — odaklanma ve yaratıcılık kaynağı.',
+          i3Title: 'Görsel Sanatlar',
+          i3Desc: 'Resim, sinema, fotoğrafçılık ve çağdaş tasarım ilgisi — dijital projelere estetik bakış açısı kazandırır.',
+          footer: 'Amazon EC2 (Ubuntu + Apache2) üzerinde yayında'
+        }
+      };
+
+      let lang = 'en';
+      const langBtn = document.getElementById('langBtn');
+      const themeBtn = document.getElementById('themeBtn');
+      const printBtn = document.getElementById('printBtn');
+      const filterBar = document.getElementById('filterBar');
+      const cards = document.querySelectorAll('#projectGrid .box');
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      function updateThemeLabel() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.textContent = isDark ? i18n[lang].themeLight : i18n[lang].themeBtn;
+      }
+
+      function applyLang(nextLang) {
+        lang = nextLang;
+        document.documentElement.lang = lang;
+        langBtn.textContent = lang === 'en' ? 'TR' : 'EN';
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[lang][key]) el.textContent = i18n[lang][key];
+        });
+        updateThemeLabel();
+      }
+
+      langBtn.addEventListener('click', function () {
+        applyLang(lang === 'en' ? 'tr' : 'en');
+      });
+
+      themeBtn.addEventListener('click', function () {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('aws-cv-theme', next);
+        updateThemeLabel();
+      });
+
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      filterBar.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        const selected = btn.dataset.filter;
+        filterBar.querySelectorAll('.filter-chip').forEach(function (c) {
+          c.classList.toggle('active', c === btn);
+        });
+        cards.forEach(function (card) {
+          const tags = (card.dataset.tags || '').split(/\s+/);
+          card.hidden = selected !== 'all' && !tags.includes(selected);
+        });
+      });
+
+      const saved = localStorage.getItem('aws-cv-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      applyLang('en');
+    })();
+  </script>
+</body>
+</html>
